@@ -1,5 +1,9 @@
 # Vigenère Cipher Toolkit
 
+![Web UI preview](docs/screenshot.svg)
+
+[![CI](https://github.com/diallosanazy/vigenere-toolkit/actions/workflows/ci.yml/badge.svg)](https://github.com/diallosanazy/vigenere-toolkit/actions/workflows/ci.yml)
+
 Encrypt, decrypt, and **break** messages with the Vigenère cipher — a polyalphabetic
 extension of the Caesar cipher that applies a different shift to each letter based
 on a keyword.
