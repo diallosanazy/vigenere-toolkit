@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Vigenere Cipher Toolkit</title>
+<style>
+  body { font: 15px/1.4 system-ui, sans-serif; max-width: 760px; margin: 32px auto; padding: 0 16px; color: #111; }
+  h1 { margin-bottom: 4px; }
+  p.lead { color: #555; margin-top: 0; }
+  fieldset { border: 1px solid #ddd; border-radius: 8px; padding: 16px; }
+  label { display: block; margin: 10px 0 4px; font-weight: 600; }
+  textarea, input[type=text] { width: 100%; padding: 8px; border: 1px solid #ccc; border-radius: 6px; font-family: ui-monospace, monospace; }
+  textarea { min-height: 110px; }
+  .modes label { font-weight: 400; display: inline-flex; gap: 6px; align-items: center; margin-right: 12px; }
+  button { margin-top: 12px; padding: 8px 14px; font-weight: 600; background: #1d4ed8; color: white; border: 0; border-radius: 6px; cursor: pointer; }
+  pre.result { background: #f4f4f5; padding: 12px; border-radius: 6px; white-space: pre-wrap; word-break: break-word; }
+  .err { color: #b91c1c; }
+</style>
+</head>
+<body>
+  <h1>Vigenere Cipher Toolkit</h1>
+  <p class="lead">Encrypt, decrypt, or crack a Vigenere ciphertext.</p>
+
+  <form method="post">
+    <fieldset>
+      <legend>Operation</legend>
+      <div class="modes">
+        <label><input type="radio" name="mode" value="encrypt" {% if mode=='encrypt' %}checked{% endif %}> encrypt</label>
+        <label><input type="radio" name="mode" value="decrypt" {% if mode=='decrypt' %}checked{% endif %}> decrypt</label>
+        <label><input type="radio" name="mode" value="crack"   {% if mode=='crack'   %}checked{% endif %}> crack (no key)</label>
+      </div>
+
+      <label for="key">Key (ignored for crack)</label>
+      <input type="text" id="key" name="key" value="{{ key }}" placeholder="e.g. LEMON">
+
+      <label for="text">Text</label>
+      <textarea id="text" name="text" placeholder="Paste plaintext or ciphertext here">{{ text }}</textarea>
+
+      <button type="submit">Run</button>
+    </fieldset>
+  </form>
+
+  {% if error %}<p class="err">Error: {{ error }}</p>{% endif %}
+  {% if result %}
+    <h2>{{ result.label }}</h2>
+    <pre class="result">{{ result.value }}</pre>
+  {% endif %}
+</body>
+</html>
